@@ -1,0 +1,27 @@
+{
+  "name": "centrex-community",
+  "productName": "CENTREX Community",
+  "version": "0.1.0",
+  "description": "CENTREX Community : vos modeles d'IA en local, par Intelligence Privee",
+  "author": "Intelligence Privee",
+  "main": "main.js",
+  "license": "MIT",
+  "repository": "github:Sympli250/centrex-community",
+  "scripts": {"dist": "electron-builder --win nsis --linux AppImage --mac zip --publish never"},
+  "devDependencies": {"electron": "^39.0.0", "electron-builder": "^26.0.0"},
+  "build": {
+    "appId": "com.intelligence-privee.centrex.community",
+    "productName": "CENTREX Community",
+    "copyright": "Intelligence Privee",
+    "directories": {"output": "dist", "buildResources": "build"},
+    "files": ["main.js", "preload.js", "package.json", "ui/**", "build/icon-512.png"],
+    "win": {"icon": "build/icon.png", "artifactName": "CENTREX-Community-Setup-${version}.${ext}",
+      "extraResources": [{"from": "resources/llama/win-cpu", "to": "llama/cpu"}, {"from": "resources/llama/win-vulkan", "to": "llama/vulkan"}]},
+    "nsis": {"oneClick": true, "perMachine": false, "shortcutName": "CENTREX Community", "createDesktopShortcut": true, "createStartMenuShortcut": true},
+    "linux": {"icon": "build/icon-512.png", "category": "Office", "artifactName": "CENTREX-Community-${version}.${ext}",
+      "extraResources": [{"from": "resources/llama/linux-cpu", "to": "llama/cpu"}, {"from": "resources/llama/linux-vulkan", "to": "llama/vulkan"}]},
+    "mac": {"icon": "build/icon-512.png", "category": "public.app-category.productivity", "target": [{"target": "zip", "arch": ["arm64"]}],
+      "artifactName": "CENTREX-Community-${version}-mac-${arch}.${ext}",
+      "extraResources": [{"from": "resources/llama/mac-metal", "to": "llama/metal"}]}
+  }
+}
