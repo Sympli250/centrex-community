@@ -1,12 +1,11 @@
 {
   "name": "centrex-community",
   "productName": "CENTREX Community",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CENTREX Community : vos modeles d'IA en local, par Intelligence Privee",
   "author": "Intelligence Privee",
   "main": "main.js",
   "license": "MIT",
-  "repository": "github:Sympli250/centrex-community",
   "scripts": {"dist": "electron-builder --win nsis --linux AppImage --mac zip --publish never"},
   "devDependencies": {"electron": "^39.0.0", "electron-builder": "^26.0.0"},
   "build": {
@@ -14,7 +13,7 @@
     "productName": "CENTREX Community",
     "copyright": "Intelligence Privee",
     "directories": {"output": "dist", "buildResources": "build"},
-    "files": ["main.js", "preload.js", "package.json", "ui/**", "build/icon-512.png"],
+    "files": ["main.js", "preload.js", "package.json", "ui/**", "build/icon-512.png", "LICENSE"],
     "win": {"icon": "build/icon.png", "artifactName": "CENTREX-Community-Setup-${version}.${ext}",
       "extraResources": [{"from": "resources/llama/win-cpu", "to": "llama/cpu"}, {"from": "resources/llama/win-vulkan", "to": "llama/vulkan"}]},
     "nsis": {"oneClick": true, "perMachine": false, "shortcutName": "CENTREX Community", "createDesktopShortcut": true, "createStartMenuShortcut": true},

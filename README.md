@@ -38,3 +38,18 @@ Code de l'application : MIT. llama.cpp : MIT. Chaque modèle a sa propre licence
 ## Statut
 
 Prototype (0.1.x). Les contributions et signalements sont bienvenus via les issues.
+
+## Nouveautés 0.1.1
+
+- Zone de saisie qui restait bloquée : plus de boîtes `alert`/`confirm`, remplacées par des messages dans la page.
+- Rendu des réponses : Markdown complet (marked), code coloré avec bouton Copier (highlight.js), formules (KaTeX), schémas (Mermaid), le tout nettoyé par DOMPurify. Bibliothèques embarquées dans `ui/vendor`, rien n'est chargé depuis Internet.
+- Bouton Envoyer grisé pendant la réponse, bouton Arrêter (ou Échap) ; seul le dernier message est recalculé pendant le flux.
+- Une seule instance de l'application ; choix de la carte graphique (par défaut celle qui a le plus de mémoire vidéo).
+- États de chargement visibles et annulables, erreurs expliquées (port occupé, mémoire insuffisante, fichier illisible).
+- Téléchargements : annulation sans fausse erreur, disque plein géré, reprise vérifiée.
+- Historique tronqué au contexte du modèle ; raisonnement interrompu jamais renvoyé au modèle.
+- Sécurité : sandbox Electron, réglages et chemins validés, accès réseau refusé sans clé d'API.
+
+## Bibliothèques tierces
+
+marked (MIT), DOMPurify (Apache-2.0 ou MPL-2.0), highlight.js (BSD-3-Clause), KaTeX (MIT), Mermaid (MIT). Leurs licences sont dans `ui/vendor/licenses`.
